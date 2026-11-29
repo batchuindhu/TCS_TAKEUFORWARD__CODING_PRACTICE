@@ -1,0 +1,17 @@
+key="the quick brown fox jumps over the lazy dog"
+temp=97
+dict={}
+msg="vkbs bs t suepuv"
+
+for i in key:
+    if i not in dict and i != " " :
+        dict[i] = chr(temp)
+        temp+=1
+
+result=""        
+for i in msg:
+    if i ==" ":
+        result += " "
+    else:
+        result += dict[i]
+print(result)
