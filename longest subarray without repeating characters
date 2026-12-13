@@ -1,0 +1,19 @@
+longest subarray without repeating characters
+input="abba"
+dict={}
+l=0
+max_len=0
+for r in range(len(input)):
+    if input[r] not in  dict:
+        dict[input[r]]=1
+    else:
+        while input[r] in dict:
+            dict[input[l]]-=1 
+            if dict[input[l]]==0:
+                del dict[input[l]]
+            l+=1
+        dict[input[r]]=1
+    max_len=max(max_len,r-l+1)
+print(max_len)
+    
+    
