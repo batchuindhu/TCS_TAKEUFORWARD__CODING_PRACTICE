@@ -1,0 +1,15 @@
+li=[3,4,8,1,5]  
+li.sort()
+l=0
+temp=0
+k=3
+n=len(li)
+ans = float("inf")
+for r in range(n):
+    if (r-l==k):
+        l+=1
+    if (r-l+1==k):
+        ans=min(ans,li[r]-li[l])
+print(ans)
+    
+    
