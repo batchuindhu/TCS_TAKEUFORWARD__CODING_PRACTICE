@@ -1,0 +1,15 @@
+find the maximum consecutive ones by flipping at most k zeros into ones.
+nums=[1,1,1,0,0,0,1,1,1,1,0]
+k=2
+count0=0
+l=0
+max_len=0
+for r in range(len(nums)):
+    if nums[r]==0:
+        count0+=1
+    while count0>k:
+        if nums[l]==0:
+            count0-=1
+        l+=1
+    max_len=max(max_len,r-l+1)
+print(max_len)        
