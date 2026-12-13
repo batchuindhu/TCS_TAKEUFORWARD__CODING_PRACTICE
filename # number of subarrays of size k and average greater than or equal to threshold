@@ -1,0 +1,17 @@
+input=[2,2,2,2,2,5,5,5,8]
+k=3
+threshold=4
+l=0
+temp=0
+ans=0
+for r in range(len(input)):
+    temp+=input[r]
+    if (r-l==k):
+        temp-=input[l]
+        l+=1
+    if (r-l+1==k):
+        if (temp/k)>=threshold:
+            ans+=1 
+print(ans)
+        
+        
