@@ -1,0 +1,14 @@
+nums=[9,3,4,8,1,4,2,2,3,5,7,2,5,2,2,2]
+l=0
+temp=0
+k=3
+count=0
+max_len=0
+for r in range(len(nums)):
+    temp+=nums[r]
+    while temp>k:
+            temp-=nums[l]
+            l+=1
+    max_len=max(max_len,right-left+1)
+print(max_len)
+       
