@@ -1,0 +1,13 @@
+nums=[6,5,7,9,2,2] 
+nums.sort()
+l=0
+n=len(nums)
+ans=0
+took=0
+for r in range(len(nums)-1,-1,-1):
+    if took<2:
+        took+=1
+        ans+=nums[r]
+    else:
+        took=0
+print(ans)
