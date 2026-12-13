@@ -1,0 +1,15 @@
+li=[5,9,1,8,7]
+k=3
+left=0
+temp=0
+ans=0
+n=len(li)
+for right in range(n):
+    temp+=li[right]
+    if (right-left==k):
+        temp-=li[left]
+        left+=1
+    if right-left+1==k:
+        ans=max(temp,ans)
+print(ans)
+    
