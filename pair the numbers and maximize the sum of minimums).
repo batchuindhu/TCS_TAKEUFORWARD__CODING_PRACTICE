@@ -1,0 +1,8 @@
+nums=[1,4,3,2] 
+nums.sort()
+l=0
+n=len(nums)
+ans=0
+for r in range(0,n,2):
+    ans=nums[r]+ans
+print(ans)
