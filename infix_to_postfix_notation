@@ -1,0 +1,32 @@
+# cook your dish here
+n=int(input())
+precedence = {
+    '^': 3,
+    '*': 2,
+    '/': 2,
+    '+': 1,
+    '-': 1
+}
+for i in range(n):
+    stack=[]
+    result=[]
+
+    str=input()
+    for j in range(len(str)):
+        if str[j].isalpha():
+            result.append(str[j])
+        else:
+            if str[j]=="(":
+                stack.append(str[j])
+            elif str[j]==')':
+                while stack and stack[-1]!='(':
+                    result.append(stack.pop())
+                stack.pop()
+            else:
+                while stack and stack[-1] != '(' and precedence[stack[-1]]>=precedence[str[j]]:
+                    result.append(stack.pop())
+                stack.append(str[j])
+    while stack:
+        result.append(stack.pop())
+    print(''.join(result))
+    
