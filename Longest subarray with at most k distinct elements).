@@ -1,0 +1,17 @@
+fruits=[0,1,2,2]
+l=0
+max_len=0
+dict={}
+k=2
+for i in range(len(fruits)):
+    if fruits[i] in dict:
+        dict[fruits[i]]+=1
+    else:
+        dict[fruits[i]]=1
+    while len(dict)>k:
+        dict[fruits[l]]-=1
+        if dict[fruits[l]]==0:
+            del dict[fruits[l]]
+        l+=1 
+    max_len=max(max_len,i-l+1)
+print(max_len)
