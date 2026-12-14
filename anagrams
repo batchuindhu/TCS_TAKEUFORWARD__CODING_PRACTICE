@@ -1,0 +1,24 @@
+s1="abcde"
+s2="bac"
+k=len(s2)
+l=0
+dict1={}
+dict2={}
+
+for i in s2:
+    dict2[i]=dict2.get(i,0)+1
+
+for r in range(len(s1)):
+    dict1[s1[r]]=dict1.get(s1[r],0)+1
+
+    if r-l+1==k:
+        if dict1==dict2:
+            print("yes")
+        else:
+            print("no")
+
+        dict1[s1[l]]-=1
+        if dict1[s1[l]]==0:
+            del dict1[s1[l]]
+
+        l+=1
