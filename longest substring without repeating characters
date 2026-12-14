@@ -1,0 +1,23 @@
+longest substring without repeating characters 
+input="abcabcbb"
+l=0
+li=[]
+max_len=0
+for r in range(len(input)):
+    if input[r] not in li:
+        li.append(input[r])
+    else:
+        while input[l]!=input[r]:
+            li.remove(input[l])
+            l+=1
+        li.remove(input[l])
+        l+=1
+        li.append(input[r])
+    max_len=max(max_len,r-l+1)
+print(max_len)
+
+    
+                
+            
+            
+    
